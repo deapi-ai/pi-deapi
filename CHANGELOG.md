@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Skill: short audio (up to 60 s) that needs its text right away goes to `audio_transcription_sync` (price: `audio_transcription_sync_price`), with `audio_transcription` as the fallback when the account has no access.
+
 ## 0.1.1
 
 - README: the `X-Deapi-Source` header carries the package version (`pi/0.1.1`), not just `pi`.

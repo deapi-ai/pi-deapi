@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Skill: short audio (up to 60 s) that needs its text right away goes to `audio_transcription_sync` (price: `audio_transcription_sync_price`), with `audio_transcription` as the fallback when the account has no access.
+- Skill: fast transcription of short audio clips that need their text right away goes to `audio_transcription_sync` (price: `audio_transcription_sync_price`). Longer audio, and accounts without access, use `audio_transcription`.
 
 ## 0.1.1
 

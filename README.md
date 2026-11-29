@@ -37,7 +37,7 @@ With `DEAPI_API_KEY` set, open `/model` and pick a `deapi` model, or start Pi wi
 pi --model deapi/seed-2.0-mini
 ```
 
-`pi --list-models deapi` lists them. At startup the extension reads the model list from `GET https://oai.deapi.ai/v1/models` (context window, output limit, image input, reasoning and the prices for your account) and falls back to a built-in list when the catalog does not answer within a few seconds; `/model` refreshes it. The key can also be stored with `/login` instead of the environment variable.
+`pi --list-models deapi` lists them. At startup the extension reads the model list from `GET https://oai.deapi.ai/v1/models` (context window, output limit, image input, reasoning and the prices for your account) and falls back to a built-in list (prices shown as 0) when the catalog does not answer within about 1.5 seconds; `/model` refreshes it and keeps the last list that loaded. The key can also be stored with `/login` instead of the environment variable.
 
 - **Costs:** Pi estimates the cost from token counts and the catalog prices. The exact charge of each request is `usage.cost` in the response and in your deAPI dashboard. With the built-in list (catalog not reached) the prices show as 0.
 - **Thinking:** `/thinking` maps to deAPI's `reasoning_effort`. `off` sends `none` (reasoning off); `xhigh` and `max` are available. `glm-5.3` offers only low, high and max. Reasoning tokens count toward the output limit.

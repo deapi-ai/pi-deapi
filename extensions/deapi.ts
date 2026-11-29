@@ -2,7 +2,8 @@ import type { ExtensionAPI, ProviderModelConfig } from "@earendil-works/pi-codin
 
 const VERSION = "0.1.1";
 const OAI_BASE_URL = "https://oai.deapi.ai/v1";
-const CATALOG_TIMEOUT_MS = 3000;
+const STARTUP_CATALOG_TIMEOUT_MS = 1500;   // Pi waits for this at startup
+const REFRESH_CATALOG_TIMEOUT_MS = 5000;   // /model refreshes in the background
 
 // Tells deAPI which integration a request came from. No user data.
 const SOURCE_HEADERS: Record<string, string> = { "X-Deapi-Source": `pi/${VERSION}` };
@@ -100,10 +101,11 @@ function fromCatalog(entry: CatalogEntry): ChatModel | undefined {
 }
 
 /** Live chat models from GET /v1/models, or undefined on any failure. Never logs the key. */
-async function fetchCatalog(key: string | undefined, signal?: AbortSignal): Promise<ChatModel[] | undefined> {
+async function fetchCatalog(key: string | undefined, timeoutMs: number,
+                            signal?: AbortSignal): Promise<ChatModel[] | undefined> {
   if (!key) return undefined;
   try {
-    const timeout = AbortSignal.timeout(CATALOG_TIMEOUT_MS);
+    const timeout = AbortSignal.timeout(timeoutMs);
     const response = await fetch(`${OAI_BASE_URL}/models`, {
       headers: {
         ...SOURCE_HEADERS,
@@ -153,9 +155,10 @@ export default async function (pi: ExtensionAPI) {
     timeout: 900,
   });
 
-  // Chat models: the live catalog (prices for this account) when it answers within a few
-  // seconds, the built-in list otherwise. /model refreshes it later.
-  let models = (await fetchCatalog(resolveKey())) ?? fallbackModels();
+  // Chat models: the live catalog (prices for this account) when it answers quickly at
+  // startup, the built-in list otherwise. `models` keeps the last successful catalog in
+  // memory: a failed refresh returns it unchanged.
+  let models = (await fetchCatalog(resolveKey(), STARTUP_CATALOG_TIMEOUT_MS)) ?? fallbackModels();
   pi.registerProvider("deapi", {
     name: "deAPI",
     baseUrl: OAI_BASE_URL,
@@ -165,7 +168,8 @@ export default async function (pi: ExtensionAPI) {
     models,
     async refreshModels(context) {
       if (context.allowNetwork) {
-        const live = await fetchCatalog(resolveKey(context.credential), context.signal);
+        const live = await fetchCatalog(resolveKey(context.credential), REFRESH_CATALOG_TIMEOUT_MS,
+                                        context.signal);
         if (live) models = live;
       }
       return models;

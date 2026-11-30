@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Chat models: the extension registers deAPI's chat models as the `deapi` model provider (OpenAI-compatible API, `https://oai.deapi.ai/v1`), read at startup from `GET /v1/models` with the account's prices, with a built-in fallback list. Thinking levels map to deAPI's `reasoning_effort`.
 - Skill: fast transcription of short audio clips that need their text right away goes to `audio_transcription_sync` (price: `audio_transcription_sync_price`). Longer audio, and accounts without access, use `audio_transcription`.

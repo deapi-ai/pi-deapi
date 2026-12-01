@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 - 2026-12-01
+## 0.2.1
 
 - Skill: fast transcription (`audio_transcription_sync`) is now available to all accounts; the limited-availability note was removed. Longer audio still goes to `audio_transcription`.
 

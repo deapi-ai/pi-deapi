@@ -14,7 +14,7 @@ deAPI runs open AI models for images, video, audio and text extraction. Its tool
 | --- | --- |
 | Transcript of a YouTube, TikTok, X, Twitch or Kick link | `video_url_transcription` (X Spaces links go to audio transcription automatically) |
 | Transcript of a local audio or video file | `audio_transcription`, `video_file_transcription` |
-| Fast transcription of a short audio clip (such as a voice note) when the text is needed right away | `audio_transcription_sync` (price: `audio_transcription_sync_price`); returns the text in the same call and detects the language. **Longer audio: `audio_transcription`** (the sync tool answers 422 with the current limit) |
+| Fast transcription of a short audio clip (such as a voice note) when the text is needed right away | `audio_transcription_sync` (price: `audio_transcription_sync_price`); returns the text in the same call and detects the language. **Longer audio: `audio_transcription`** (the sync tool answers 422 with the current limit). A 404 or a 422 on `model`: use `audio_transcription` too |
 | What happens in a video | `video_description` |
 | Image from text, edit an image | `text_to_image`, `image_to_image` |
 | Text from an image (OCR) | `image_to_text` |

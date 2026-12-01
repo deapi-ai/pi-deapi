@@ -21,8 +21,8 @@ interface CatalogEntry {
 }
 
 // deAPI accepts reasoning_effort none | minimal | low | medium | high | xhigh | max.
-// Pi's "off" sends "none" (reasoning off). "minimal" also turns reasoning off on deAPI, so it
-// is hidden. glm-5.3 accepts only low, high and max; without a value it uses its default.
+// Pi's "off" sends "none" (reasoning off on most models). "minimal" is hidden: on most deAPI
+// models it is just a low level, and some reject it. glm-5.3 accepts only low, high and max; without a value it uses its default.
 const DEFAULT_THINKING: ChatModel["thinkingLevelMap"] = { off: "none", minimal: null, xhigh: "xhigh", max: "max" };
 const THINKING_BY_MODEL: Record<string, ChatModel["thinkingLevelMap"]> = {
   "glm-5.3": { minimal: null, medium: null, xhigh: null, max: "max" },

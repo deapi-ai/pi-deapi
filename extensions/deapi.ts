@@ -1,6 +1,6 @@
 import type { ExtensionAPI, ProviderModelConfig } from "@earendil-works/pi-coding-agent";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const OAI_BASE_URL = "https://oai.deapi.ai/v1";
 const STARTUP_CATALOG_TIMEOUT_MS = 1500;   // Pi waits for this at startup
 const REFRESH_CATALOG_TIMEOUT_MS = 5000;   // /model refreshes in the background

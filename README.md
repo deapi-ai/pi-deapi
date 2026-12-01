@@ -47,7 +47,7 @@ pi --model deapi/seed-2.0-mini
 ## Notes
 
 - Jobs are paid from your deAPI balance. Every generation tool has a `*_price` twin that returns the cost without running the job.
-- Requests carry `?source=pi` and an `X-Deapi-Source: pi/<version>` header (for example `pi/0.2.0`) so deAPI can see traffic from this package. Nothing about you or your prompts is added.
+- Requests carry `?source=pi` and an `X-Deapi-Source: pi/<version>` header (for example `pi/0.2.1`) so deAPI can see traffic from this package. Nothing about you or your prompts is added.
 
 ## License
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Skill: fast transcription (`audio_transcription_sync`) is now available to all accounts; the limited-availability note was removed. Longer audio still goes to `audio_transcription`.
+
 ## 0.2.0
 
 - Chat models: the extension registers deAPI's chat models as the `deapi` model provider (OpenAI-compatible API, `https://oai.deapi.ai/v1`), read at startup from `GET /v1/models` with the account's prices, with a built-in fallback list. Thinking levels map to deAPI's `reasoning_effort`.

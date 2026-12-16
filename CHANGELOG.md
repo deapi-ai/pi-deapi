@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2
 
 - Chat models: the built-in fallback list has the nine models added in December 2026 (`hy4-flash`, `hy4`, `deepseek-v4.1-flash-1017`, `glm-5.4`, `qwen4-max`, `kimi-k3.1-pro`, `minimax-m3.1-flash`, `mimo-v2.6-flash`, `minimax-m4`) and no longer has `hy3`, which deAPI retires on 30 December 2026 (use `hy4-flash`). Thinking levels follow each model: the four models that take no `none` send no value for Off.
 

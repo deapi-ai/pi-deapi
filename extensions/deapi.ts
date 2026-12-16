@@ -23,9 +23,16 @@ interface CatalogEntry {
 // deAPI accepts reasoning_effort none | minimal | low | medium | high | xhigh | max.
 // Pi's "off" sends "none" (reasoning off on most models). "minimal" is hidden: on most deAPI
 // models it is just a low level, and some reject it. glm-5.3 accepts only low, high and max; without a value it uses its default.
+// glm-5.4, minimax-m3.1-flash, mimo-v2.6-flash and minimax-m4 take every level except none, so "off" sends nothing there.
+// kimi-k3.1-pro takes none, minimal, low, high and max (not medium or xhigh), and keeps thinking on none.
 const DEFAULT_THINKING: ChatModel["thinkingLevelMap"] = { off: "none", minimal: null, xhigh: "xhigh", max: "max" };
 const THINKING_BY_MODEL: Record<string, ChatModel["thinkingLevelMap"]> = {
   "glm-5.3": { minimal: null, medium: null, xhigh: null, max: "max" },
+  "glm-5.4": { minimal: null, xhigh: "xhigh", max: "max" },
+  "minimax-m3.1-flash": { minimal: null, xhigh: "xhigh", max: "max" },
+  "mimo-v2.6-flash": { minimal: null, xhigh: "xhigh", max: "max" },
+  "minimax-m4": { minimal: null, xhigh: "xhigh", max: "max" },
+  "kimi-k3.1-pro": { off: "none", minimal: null, medium: null, xhigh: null, max: "max" },
 };
 
 // Request fields that deAPI's chat endpoint documents. `store` is not one of them.
@@ -44,14 +51,22 @@ const COMPAT: ChatModel["compat"] = {
  */
 const FALLBACK: Array<[id: string, image: boolean, contextWindow: number, maxTokens: number]> = [
   ["deepseek-v4.1-flash", true, 1_000_000, 393_216],
+  ["deepseek-v4.1-flash-1017", true, 1_000_000, 393_216],
   ["deepseek-v4.1-flash:economy", true, 1_048_576, 393_216],
   ["glm-5.3", false, 1_000_000, 131_072],
   ["glm-5.3-flash", true, 1_048_576, 131_072],
+  ["glm-5.4", false, 1_048_576, 131_072],
   ["gpt-6-luna", true, 1_050_000, 128_000],
-  ["hy3", false, 262_144, 131_072],
+  ["hy4", true, 1_000_000, 64_000],
+  ["hy4-flash", true, 1_000_000, 64_000],
   ["kimi-k3", true, 1_000_000, 131_072],
+  ["kimi-k3.1-pro", true, 1_048_576, 1_024_000],
+  ["mimo-v2.6-flash", true, 1_050_000, 128_000],
+  ["minimax-m3.1-flash", true, 1_048_576, 512_000],
+  ["minimax-m4", true, 1_048_576, 256_000],
   ["qwen3.8-flash", true, 1_000_000, 131_072],
   ["qwen3.8-max", true, 1_000_000, 131_072],
+  ["qwen4-max", true, 1_000_000, 131_072],
   ["seed-2.0-lite", true, 262_144, 131_072],
   ["seed-2.0-mini", true, 262_144, 131_072],
   ["seed-2.0-pro", true, 262_144, 131_072],

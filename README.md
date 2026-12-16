@@ -40,7 +40,7 @@ pi --model deapi/seed-2.0-mini
 `pi --list-models deapi` lists them. At startup the extension reads the model list from `GET https://oai.deapi.ai/v1/models` (context window, output limit, image input, reasoning and the prices for your account) and falls back to a built-in list (prices shown as 0) when the catalog does not answer within about 1.5 seconds; `/model` refreshes it and keeps the last list that loaded. The key can also be stored with `/login` instead of the environment variable.
 
 - **Costs:** Pi estimates the cost from token counts and the catalog prices. The exact charge of each request is `usage.cost` in the response and in your deAPI dashboard. With the built-in list (catalog not reached) the prices show as 0.
-- **Thinking:** `/thinking` maps to deAPI's `reasoning_effort`. `off` sends `none` (reasoning off); `xhigh` and `max` are available. `glm-5.3` offers only low, high and max. Reasoning tokens count toward the output limit.
+- **Thinking:** `/thinking` maps to deAPI's `reasoning_effort`. `off` sends `none` (reasoning off); `xhigh` and `max` are available. `glm-5.3` offers only low, high and max; `glm-5.4`, `minimax-m3.1-flash`, `mimo-v2.6-flash` and `minimax-m4` cannot be set to `off` (no value is sent), and `kimi-k3.1-pro` offers only low, high and max besides `off`. Reasoning tokens count toward the output limit.
 - **Retries are billed.** deAPI charges every chat request it completes, also a retried one. Pi retries transient failures by default (`retry.enabled` in settings); turn it off if you prefer to retry by hand.
 - Only `/v1/chat/completions` is used; deAPI has no Responses API. Images are sent inline (base64), which deAPI accepts on the models with image input.
 
